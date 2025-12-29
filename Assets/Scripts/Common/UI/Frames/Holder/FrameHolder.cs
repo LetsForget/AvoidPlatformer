@@ -1,25 +1,26 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Cysharp.Threading.Tasks;
 using DG.Tweening;
 using UnityEngine;
 
 namespace UI
 {
-    [RequireComponent(typeof(CanvasGroup))]
-    public class FrameHolder : MonoBehaviour
+    public class FrameHolder<FrameKey> where FrameKey : Enum
     {
-        [SerializeField] private CanvasGroup group;
+        private readonly UIConfig config;
+        private readonly CanvasGroup group;
         
-        private UIConfig config;
-        private Dictionary<FrameKey, Frame> frames;
+        private readonly Dictionary<FrameKey, Frame<FrameKey>> frames;
 
-        private Frame currentFrame;
-        
-        public void Initialize(UIConfig config)
+        private Frame<FrameKey> currentFrame;
+
+        public FrameHolder(UIConfig config, CanvasGroup group)
         {
             this.config = config;
+            this.group = group;
             
-            frames = new Dictionary<FrameKey, Frame>();
+            frames = new Dictionary<FrameKey, Frame<FrameKey>>();
         }
         
         public void Show()
@@ -31,9 +32,8 @@ namespace UI
         {
             group.DOFade(0, config.HideGroupTime);
         }
-
-
-        public void AddFrame(Frame frame)
+        
+        public void AddFrame(Frame<FrameKey> frame)
         {
             if (!frames.TryAdd(frame.Key, frame))
             {
@@ -44,7 +44,7 @@ namespace UI
             frame.Hide();
         }
 
-        public bool TryRemoveFrame(FrameKey key, out Frame frame)
+        public bool TryRemoveFrame(FrameKey key, out Frame<FrameKey> frame)
         {
             var result = frames.TryGetValue(key, out frame);
 
@@ -56,7 +56,7 @@ namespace UI
             return result;
         }
 
-        public async UniTask<Frame> ShowFrame(FrameKey key)
+        public async UniTask<Frame<FrameKey>> ShowFrame(FrameKey key)
         {
             if (!frames.TryGetValue(key, out var frame))
             {

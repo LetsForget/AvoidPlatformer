@@ -1,8 +1,9 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using System;
+using Cysharp.Threading.Tasks;
 
 namespace UI
 {
-    public interface IUIManager
+    public interface IUIManager<FrameKey> where FrameKey : Enum
     {
         UniTask Initialize();
 
@@ -10,7 +11,7 @@ namespace UI
 
         void HideFrameGroup(FrameType frameType);
 
-        UniTask<Frame> ShowFrame(FrameType frameType, FrameKey frameKey);
+        UniTask<Frame<FrameKey>> ShowFrame(FrameType frameType, FrameKey frameKey);
 
         UniTask HideFrame(FrameType frameType);
     }

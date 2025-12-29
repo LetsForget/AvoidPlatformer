@@ -6,11 +6,11 @@ using Object = UnityEngine.Object;
 
 namespace UI
 {
-    public class UIManagerInitializer
+    public class UIManagerInitializer<FrameKey> where FrameKey : Enum
     {
-        private readonly Action<Frame> frameAddAction;
+        private readonly Action<Frame<FrameKey>> frameAddAction;
         
-        private FrameHolder currentFrameHolder;
+        private FrameHolder<FrameKey> currentFrameHolder;
         private UIData currentFrameData;
         
         public UIManagerInitializer()
@@ -18,7 +18,7 @@ namespace UI
             frameAddAction = AddFrame;
         }
         
-        public async UniTask Initialize(UIConfig config, Dictionary<FrameType, FrameHolder> frameHolders, IContentLoader loader)
+        public async UniTask Initialize(UIConfig config, Dictionary<FrameType, FrameHolder<FrameKey>> frameHolders, IContentLoader loader)
         {
             var tasks = new List<UniTask>();
             
@@ -32,7 +32,9 @@ namespace UI
                 {
                     currentFrameData = frameHolderData.frames[j];
                     
-                    var task = loader.Load<Frame>(currentFrameData.data).ContinueWith(frameAddAction);
+                    var task = loader.Load<Frame<FrameKey>>(currentFrameData.data)
+                        .ContinueWith(frameAddAction);
+                    
                     tasks.Add(task);
                 }
             }
@@ -40,7 +42,7 @@ namespace UI
             await UniTask.WhenAll(tasks);
         }
 
-        private void AddFrame(Frame frameOriginal)
+        private void AddFrame(Frame<FrameKey> frameOriginal)
         {
             var frame = Object.Instantiate(frameOriginal);
             frame.Initialize();

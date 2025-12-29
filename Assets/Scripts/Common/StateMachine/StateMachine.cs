@@ -12,7 +12,9 @@ namespace Common.StateMachine
         protected Dictionary<T, S> states;
         
         private readonly AsyncLock stateLock = new AsyncLock();
-
+        
+        private bool changingState;
+        
         public S CurrentState { get; private set; }
 
         protected void InitializeStates()
@@ -32,6 +34,8 @@ namespace Common.StateMachine
         {
             using (await stateLock.LockAsync())
             {
+                changingState = true;
+                
                 if (CurrentState != null)
                 {
                     await CurrentState.OnExit();
@@ -47,11 +51,18 @@ namespace Common.StateMachine
                 await CurrentState.OnEnter();
             
                 StateChanged?.Invoke(type);
+                
+                changingState = false;
             }
         }
         
         public void UpdateSelf(float deltaTime)
         {
+            if (changingState)
+            {
+                return;
+            }
+            
             CurrentState?.UpdateSelf(deltaTime);
         }
 

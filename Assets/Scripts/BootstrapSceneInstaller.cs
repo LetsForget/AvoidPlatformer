@@ -23,7 +23,7 @@ namespace RainingPug
             Container.BindInterfacesAndSelfTo<CommonFactory>().AsSingle();
             
             Container.BindInterfacesAndSelfTo<AddressablesContentLoader>().AsSingle();
-            Container.BindInterfacesAndSelfTo<UIManager>().AsSingle().WithArguments(uiContainer, uiConfig);
+            Container.BindInterfacesAndSelfTo<RPUiManager>().AsSingle().WithArguments(uiContainer, uiConfig);
             Container.BindInterfacesAndSelfTo<UnityLogsWriter>().AsSingle();
         }
     }
