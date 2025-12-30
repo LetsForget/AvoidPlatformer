@@ -1,0 +1,75 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!687078895 &4343727234628468602
+SpriteAtlas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: first_level_atlas
+  m_EditorData:
+    serializedVersion: 2
+    textureSettings:
+      serializedVersion: 2
+      anisoLevel: 1
+      compressionQuality: 50
+      maxTextureSize: 2048
+      textureCompression: 0
+      filterMode: 1
+      generateMipMaps: 0
+      readable: 0
+      crunchedCompression: 0
+      sRGB: 1
+    platformSettings: []
+    packingSettings:
+      serializedVersion: 2
+      padding: 4
+      blockOffset: 1
+      allowAlphaSplitting: 0
+      enableRotation: 1
+      enableTightPacking: 1
+      enableAlphaDilation: 0
+    secondaryTextureSettings: {}
+    variantMultiplier: 1
+    packables:
+    - {fileID: 102900000, guid: 79b7b282f25c46e42b9a2e651ef6eb2a, type: 3}
+    bindAsDefault: 0
+    isAtlasV2: 0
+    cachedData: {fileID: 0}
+    packedSpriteRenderDataKeys:
+    - 4690b80a1c1e937429b6d86290523911: 1711857363
+    - 4690b80a1c1e937429b6d86290523911: -1114981335
+    - 4690b80a1c1e937429b6d86290523911: -1491348832
+    - 4690b80a1c1e937429b6d86290523911: 1162425022
+    - 4690b80a1c1e937429b6d86290523911: -1536363319
+    - 4690b80a1c1e937429b6d86290523911: -1973376831
+    - 4690b80a1c1e937429b6d86290523911: -899692979
+    - 4690b80a1c1e937429b6d86290523911: 1112723799
+    - 4690b80a1c1e937429b6d86290523911: -512583848
+    - 4690b80a1c1e937429b6d86290523911: 1486913464
+  m_MasterAtlas: {fileID: 0}
+  m_PackedSprites:
+  - {fileID: 1711857363, guid: 4690b80a1c1e937429b6d86290523911, type: 3}
+  - {fileID: -1114981335, guid: 4690b80a1c1e937429b6d86290523911, type: 3}
+  - {fileID: -1491348832, guid: 4690b80a1c1e937429b6d86290523911, type: 3}
+  - {fileID: 1162425022, guid: 4690b80a1c1e937429b6d86290523911, type: 3}
+  - {fileID: -1536363319, guid: 4690b80a1c1e937429b6d86290523911, type: 3}
+  - {fileID: -1973376831, guid: 4690b80a1c1e937429b6d86290523911, type: 3}
+  - {fileID: -899692979, guid: 4690b80a1c1e937429b6d86290523911, type: 3}
+  - {fileID: 1112723799, guid: 4690b80a1c1e937429b6d86290523911, type: 3}
+  - {fileID: -512583848, guid: 4690b80a1c1e937429b6d86290523911, type: 3}
+  - {fileID: 1486913464, guid: 4690b80a1c1e937429b6d86290523911, type: 3}
+  m_PackedSpriteNamesToIndex:
+  - first_level_sprite_sheet_9
+  - first_level_sprite_sheet_8
+  - first_level_sprite_sheet_1
+  - first_level_sprite_sheet_0
+  - first_level_sprite_sheet_3
+  - first_level_sprite_sheet_2
+  - first_level_sprite_sheet_5
+  - first_level_sprite_sheet_4
+  - first_level_sprite_sheet_7
+  - first_level_sprite_sheet_6
+  m_RenderDataMap: {}
+  m_Tag: first_level_atlas
+  m_IsVariant: 0

@@ -1,24 +1,19 @@
 ﻿using System;
 using Common.Inputs;
 using Common.Inputs.Data;
-using ContentLoading;
-using Cysharp.Threading.Tasks;
-using RainingPug.Character;
 using RainingPug.Character.Data;
 using RainingPug.Levels;
 using RainingPug.Movement;
 using RainingPug.Services;
+using RainingPug.Services.Animation;
 using UnityEngine;
-using Object = UnityEngine.Object;
 
 namespace RainingPug.GameStates.States
 {
     public class GameplayState : GameState
     {
-        private readonly IContentLoader contentLoader;
-        private readonly ILevelController levelController;
-        private readonly ICharacterController characterController;
         private readonly IMovement movement;
+        private readonly IAnimationController animation;
         private readonly IInputController<RainingPugCommands> inputController;
 
         private LevelContainer levelContainer;
@@ -26,37 +21,18 @@ namespace RainingPug.GameStates.States
 
         public override GameStateType Type => GameStateType.Gameplay;
 
-        public GameplayState(IContentLoader contentLoader, ILevelController levelController,
-            ICharacterController characterController, IMovement movement, IInputController<RainingPugCommands> inputController)
+        public GameplayState(IMovement movement, IAnimationController animation, IInputController<RainingPugCommands> inputController)
         {
-            this.contentLoader = contentLoader;
-            this.levelController = levelController;
-            this.characterController = characterController;
             this.movement = movement;
+            this.animation = animation;
             this.inputController = inputController;
-        }
-
-        public override async UniTask OnEnter()
-        {
-            var currentLevel = levelController.CurrentLevel;
- 
-            var scene = await contentLoader.LoadScene(currentLevel.sceneRef);
-
-            var levelRootObject = scene.Scene.GetRootGameObjects()[0];
-            levelContainer = levelRootObject.GetComponent<LevelContainer>();
-            
-            var charRef = characterController.CurrentCharacter.characterRef;
-            var characterOriginal = await contentLoader.Load<CharacterContainer>(charRef);
-
-            var spawnPoint = levelContainer.SpawnPoint;
-            characterContainer = (await Object.InstantiateAsync(characterOriginal, spawnPoint).ToUniTask())[0];
-            movement.Initialize(characterContainer);
         }
 
         public override void UpdateSelf(float deltaTime)
         {
-            HandleInput();
+            HandleInput(out var wasMoved);
             movement.UpdateSelf(deltaTime);
+            HandleAnimation(wasMoved);
         }
 
         public override void FixedUpdateSelf()
@@ -64,21 +40,15 @@ namespace RainingPug.GameStates.States
             movement.FixedUpdateSelf();
         }
 
-        private void HandleInput()
+        private void HandleInput(out bool wasMoved)
         {
+            wasMoved = false;
             var deltaTime = Time.deltaTime;
             
             Span<KeyResult<RainingPugCommands>> results = stackalloc KeyResult<RainingPugCommands>[inputController.KeyCommandsCount];
             inputController.ReadKeys(results);
 
             foreach (var result in results)
-            {
-                HandleResult(result);
-            }
-
-            return;
-            
-            void HandleResult(KeyResult<RainingPugCommands> result)
             {
                 switch (result.commandType)
                 {
@@ -90,20 +60,25 @@ namespace RainingPug.GameStates.States
                     case RainingPugCommands.MoveRight when result.value:
                     {
                         movement.Move(Vector3.right, deltaTime);
+                        animation.SetDirection(false);
+                        wasMoved = true;
                         break;
                     }
                     case RainingPugCommands.MoveLeft when result.value:
                     {
                         movement.Move(Vector3.left, deltaTime);
-                        break;
-                    }
-                    case RainingPugCommands.Crouch when result.value:
-                    {
-                        movement.Crouch();
+                        animation.SetDirection(true);
+                        wasMoved = true;
                         break;
                     }
                 }
             }
+        }
+
+        private void HandleAnimation(bool wasMoved)
+        {
+            animation.SetFlying(movement.CurrentState == MovementStateType.Flying);
+            animation.SetMoving(movement.CurrentState == MovementStateType.Moving && wasMoved);
         }
     }
 }

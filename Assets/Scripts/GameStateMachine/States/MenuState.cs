@@ -49,7 +49,7 @@ namespace RainingPug.GameStates.States
         
         private void OnStartPressed()
         {
-            RaiseChangeState(GameStateType.Gameplay);
+            RaiseChangeState(GameStateType.LevelInitializing);
         }
     }
 }

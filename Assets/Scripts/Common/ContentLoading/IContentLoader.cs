@@ -1,4 +1,5 @@
-﻿using Cysharp.Threading.Tasks;
+﻿using System.Collections.Generic;
+using Cysharp.Threading.Tasks;
 using UnityEditor;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.ResourceProviders;
@@ -8,9 +9,13 @@ namespace ContentLoading
 {
     public interface IContentLoader
     {
-        void Preload(AssetReference assetReference);
-
+        UniTask Preload(AssetReference assetRef);
+        
+        UniTask Preload(IEnumerable<AssetReference> assetRefs);
+        
         UniTask<T> Load<T>(AssetReference assetRef);
+        
+        UniTask<T> LoadComponent<T>(AssetReference assetRef);
         
         UniTask<SceneInstance> LoadScene(AssetReference assetRef, LoadSceneMode mode = LoadSceneMode.Single, bool activateOnLoad = true, int priority = 100,
             SceneReleaseMode sceneReleaseMode = SceneReleaseMode.ReleaseSceneWhenSceneUnloaded);

@@ -6,6 +6,7 @@
         Intro = 2,
         Menu = 10,
         LevelSelect = 20,
+        LevelInitializing = 25,
         Gameplay = 30,
     }
 }

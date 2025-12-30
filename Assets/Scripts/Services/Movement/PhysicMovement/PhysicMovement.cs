@@ -8,6 +8,11 @@ namespace RainingPug.Movement
     {
         private readonly PhysMovementStateMachine stateMachine;
 
+        private IMovable movable;
+        
+        public MovementStateType CurrentState => stateMachine.CurrentState.Type;
+        public float CurrentSpeed => movable.Rigidbody.linearVelocity.magnitude;
+        
         public PhysicMovement(PhysMovementStateMachine stateMachine)
         {
             this.stateMachine = stateMachine;
@@ -18,6 +23,7 @@ namespace RainingPug.Movement
 
         public void Initialize(IMovable movable)
         {
+            this.movable = movable;
             stateMachine.SetMovable(movable);
         }
 
@@ -44,11 +50,6 @@ namespace RainingPug.Movement
         public void Jump()
         {
             stateMachine.CurrentState.Jump();
-        }
-
-        public void Crouch()
-        {
-            stateMachine.CurrentState.Crouch();
         }
 
         #endregion

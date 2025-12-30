@@ -12,6 +12,7 @@ namespace RainingPug.GameStates
             var initializingState = factory.FromNew<InitializingState>();
             var introState = factory.FromNew<IntroState>();
             var menuState = factory.FromNew<MenuState>();
+            var levelInitState = factory.FromNew<LevelInitializingState>();
             var gameplayState = factory.FromNew<GameplayState>();
             
             states = new Dictionary<GameStateType, GameState>
@@ -19,6 +20,7 @@ namespace RainingPug.GameStates
                 { GameStateType.Initializing, initializingState },
                 { GameStateType.Intro, introState },
                 { GameStateType.Menu, menuState },
+                { GameStateType.LevelInitializing, levelInitState },
                 { GameStateType.Gameplay, gameplayState }
             };
             

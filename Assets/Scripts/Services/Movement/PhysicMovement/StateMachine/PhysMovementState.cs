@@ -15,7 +15,5 @@ namespace RainingPug.Movement.StateMachine
         public virtual void Move(Vector3 direction, float deltaTime) { }
         
         public virtual void Jump() { }
-        
-        public virtual void Crouch() { }
     }
 }

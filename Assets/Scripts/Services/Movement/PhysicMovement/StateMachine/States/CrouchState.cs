@@ -30,10 +30,5 @@ namespace RainingPug.Movement.StateMachine.States
             
             RaiseChangeState(MovementStateType.Moving);
         }
-
-        public override void Crouch()
-        {
-            crouching = true;
-        }
     }
 }

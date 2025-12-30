@@ -12,13 +12,11 @@ namespace RainingPug.Movement.StateMachine
         {
             var movingState = factory.FromNew<MovingState>();
             var flyingState = factory.FromNew<FlyingState>();
-            var crouchState = factory.FromNew<CrouchState>();
             
             states = new Dictionary<MovementStateType, PhysMovementState>
             {
                 { MovementStateType.Moving, movingState },
                 { MovementStateType.Flying, flyingState },
-                { MovementStateType.Crouching, crouchState }
             };
             
             InitializeStates();

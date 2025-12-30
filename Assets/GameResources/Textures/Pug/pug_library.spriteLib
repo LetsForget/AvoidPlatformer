@@ -1,0 +1,112 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a5e6fedc2472449cead18ef23b5cb30d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.2D.Animation.Runtime::UnityEngine.U2D.Animation.SpriteLibrarySourceAsset
+  m_Library:
+  - m_Name: pug_crouch
+    m_Hash: 300943667
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: pug_crouch_0
+      m_Hash: 395587500
+      m_Sprite: {fileID: 1710571661, guid: d17ff05c99d12a04eb942d9ddc2573c0, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 1710571661, guid: d17ff05c99d12a04eb942d9ddc2573c0, type: 3}
+    - m_Name: pug_crouch_1
+      m_Hash: 546512698
+      m_Sprite: {fileID: 593505827, guid: d17ff05c99d12a04eb942d9ddc2573c0, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 593505827, guid: d17ff05c99d12a04eb942d9ddc2573c0, type: 3}
+    - m_Name: pug_crouch_2
+      m_Hash: 966413952
+      m_Sprite: {fileID: 594412649, guid: d17ff05c99d12a04eb942d9ddc2573c0, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 594412649, guid: d17ff05c99d12a04eb942d9ddc2573c0, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 3
+  - m_Name: pug_fly
+    m_Hash: 1046248751
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: pug_fly_0
+      m_Hash: 646670456
+      m_Sprite: {fileID: 1594418868, guid: dd12da4e6e71cac42bb0c4b775f760df, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 1594418868, guid: dd12da4e6e71cac42bb0c4b775f760df, type: 3}
+    - m_Name: pug_fly_1
+      m_Hash: 294410478
+      m_Sprite: {fileID: 739473654, guid: dd12da4e6e71cac42bb0c4b775f760df, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 739473654, guid: dd12da4e6e71cac42bb0c4b775f760df, type: 3}
+    - m_Name: pug_fly_2
+      m_Hash: 142936404
+      m_Sprite: {fileID: 1568454590, guid: dd12da4e6e71cac42bb0c4b775f760df, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 1568454590, guid: dd12da4e6e71cac42bb0c4b775f760df, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 3
+  - m_Name: pug_idle
+    m_Hash: 636533892
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: pug_idle_0
+      m_Hash: 119268560
+      m_Sprite: {fileID: 37979661, guid: b93f5fe1730c5f3458f131a2fee0237b, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 37979661, guid: b93f5fe1730c5f3458f131a2fee0237b, type: 3}
+    - m_Name: pug_idle_1
+      m_Hash: 807195718
+      m_Sprite: {fileID: -1884548590, guid: b93f5fe1730c5f3458f131a2fee0237b, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1884548590, guid: b93f5fe1730c5f3458f131a2fee0237b, type: 3}
+    - m_Name: pug_idle_2
+      m_Hash: 689276412
+      m_Sprite: {fileID: -1243589539, guid: b93f5fe1730c5f3458f131a2fee0237b, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1243589539, guid: b93f5fe1730c5f3458f131a2fee0237b, type: 3}
+    - m_Name: pug_idle_3
+      m_Hash: 504542570
+      m_Sprite: {fileID: -214858720, guid: b93f5fe1730c5f3458f131a2fee0237b, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -214858720, guid: b93f5fe1730c5f3458f131a2fee0237b, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 4
+  - m_Name: pug_move
+    m_Hash: 384450281
+    m_CategoryList: []
+    m_OverrideEntries:
+    - m_Name: pug_move_0
+      m_Hash: 352198700
+      m_Sprite: {fileID: -117661366, guid: 76d16e044bccd4e4390481235a3671f3, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -117661366, guid: 76d16e044bccd4e4390481235a3671f3, type: 3}
+    - m_Name: pug_move_1
+      m_Hash: 603525306
+      m_Sprite: {fileID: 1355300681, guid: 76d16e044bccd4e4390481235a3671f3, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: 1355300681, guid: 76d16e044bccd4e4390481235a3671f3, type: 3}
+    - m_Name: pug_move_2
+      m_Hash: 988823808
+      m_Sprite: {fileID: -1032159182, guid: 76d16e044bccd4e4390481235a3671f3, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -1032159182, guid: 76d16e044bccd4e4390481235a3671f3, type: 3}
+    - m_Name: pug_move_3
+      m_Hash: 234320278
+      m_Sprite: {fileID: -2048918553, guid: 76d16e044bccd4e4390481235a3671f3, type: 3}
+      m_FromMain: 0
+      m_SpriteOverride: {fileID: -2048918553, guid: 76d16e044bccd4e4390481235a3671f3, type: 3}
+    m_FromMain: 0
+    m_EntryOverrideCount: 4
+  m_PrimaryLibraryGUID: 
+  m_ModificationHash: 639027019597222465
+  m_Version: 1

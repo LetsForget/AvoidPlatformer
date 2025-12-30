@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bbb281ee3bf0b054c82ac2347e9e782c, type: 3}
+  m_Name: GameContent
+  m_EditorClassIdentifier: Unity.Addressables.Editor::UnityEditor.AddressableAssets.Settings.AddressableAssetGroup
+  m_GroupName: GameContent
+  m_GUID: 0ccadb43fc83c334bb4c8a09a1331975
+  m_SerializeEntries:
+  - m_GUID: 08a50fb69b49c424a8ee3bb08c06655e
+    m_Address: Assets/GameResources/Prefabs/TestPlayer.prefab
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: 2194e2757b522f949ae49030a7e49526
+    m_Address: Assets/GameResources/Textures/GameplayAtlas.spriteatlas
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  - m_GUID: e21bb28ac32814b47ad05da5131982b6
+    m_Address: Assets/GameResources/Levels/TestLevel/TestScene.unity
+    m_ReadOnly: 0
+    m_SerializedLabels: []
+    FlaggedDuringContentUpdateRestriction: 0
+  m_ReadOnly: 0
+  m_Settings: {fileID: 11400000, guid: bc09cfabc7910214197f5f9bf2e473d8, type: 2}
+  m_SchemaSet:
+    m_Schemas:
+    - {fileID: 11400000, guid: 64bdbb521aa111349a5e24f9e9241fc5, type: 2}
+    - {fileID: 11400000, guid: 80902a87871b6e748b5936a5e4926e7c, type: 2}

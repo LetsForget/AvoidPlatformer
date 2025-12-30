@@ -15,13 +15,13 @@ MonoBehaviour:
   m_GroupName: Default Local Group
   m_GUID: 174bbcabbc42b9e4e997e557e9f4850b
   m_SerializeEntries:
-  - m_GUID: 08a50fb69b49c424a8ee3bb08c06655e
-    m_Address: Assets/GameResources/Prefabs/TestPlayer.prefab
+  - m_GUID: 973eb3ebb731fe9479ab17f33fc48d22
+    m_Address: Assets/GameResources/Prefabs/UI/Frames/IntroFrame.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: 973eb3ebb731fe9479ab17f33fc48d22
-    m_Address: Assets/GameResources/Prefabs/UI/Frames/IntroFrame.prefab
+  - m_GUID: 9ddab630f0b53c641ba9a14a7a917269
+    m_Address: Assets/GameResources/PrefabsConfigs/UI/Frames/LoadingFrame.prefab
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
@@ -30,8 +30,8 @@ MonoBehaviour:
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0
-  - m_GUID: e21bb28ac32814b47ad05da5131982b6
-    m_Address: Assets/GameResources/Levels/TestLevel/TestScene.unity
+  - m_GUID: e724599a4f63e964bbaa1a4e82f999a3
+    m_Address: Assets/GameResources/Textures/Pug/pug_atlas.spriteatlas
     m_ReadOnly: 0
     m_SerializedLabels: []
     FlaggedDuringContentUpdateRestriction: 0

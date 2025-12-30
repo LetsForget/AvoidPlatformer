@@ -23,7 +23,7 @@ namespace RainingPug.Movement.StateMachine.States
             var jumpInterval = movable.Config.jumpInterval;
             var currTime = DateTime.Now;
 
-            if ((lastJumpTime - currTime).TotalSeconds < jumpInterval)
+            if ((currTime - lastJumpTime).TotalSeconds < jumpInterval)
             {
                 return;
             }

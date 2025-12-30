@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6ce79816cba04ad8b158527aef5826c0, type: 3}
   m_Name: InputConfig
   m_EditorClassIdentifier: Assembly-CSharp::RainingPug.Services.RPInputConfig
-  keys: 0a000000140000001e00000028000000
+  keys: 0a0000001e0000001400000028000000
   values:
   - key: 32
     pressType: 1
